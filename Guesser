@@ -1,0 +1,31 @@
+import random as rand 
+
+word_bank = ['apple', 'banana', 'cherry', 'date', 'fig', 'grape', 'kiwi', 'lemon', 'mango', 'nectarine', 'orange', 'papaya', 'quince', 'raspberry', 'strawberry', 'tangerine', 'ugli', 'watermelon', 'apricot', 'blueberry', 'cantaloupe', 'dragonfruit', 'elderberry', 'jackfruit', 'kumquat', 'lime', 'mulberry', 'peach', 'pear', 'plum', 'pomegranate', 'starfruit', 'coconut', 'cranberry', 'date', 'gooseberry', 'honeydew', 'jabuticaba', 'longan', 'loquat', 'persimmon', 'rambutan', 'soursop', 'tamarind']
+
+word= rand.choice(word_bank)
+
+guessed_word=['-']*len(word)
+attempts = 10 
+
+
+
+
+while attempts > 0 :
+    print ('\nCurrent word: ' + ''.join(guessed_word))
+    guess=input('Guess a letter: ').lower()
+    
+    if guess in word :
+        for i in range ( len(word)):
+            if word [i]== guess: 
+                guessed_word[i]=guess
+                print('Correct!')
+    else:
+        attempts -= 1
+        print ( 'Wrong!, Attempts left: ' + str(attempts))
+        
+    if '-' not in guessed_word:
+        print ('/Congrats!!, you won! The word was: ' + word)
+        break
+    if attempts == 0 and '-' in guessed_word:
+        print ('Game Over! The word was: ' + word)
+    
